@@ -1,0 +1,41 @@
+#!/bin/sh
+set -e
+
+# nouveau out of the initrd, about 132 MiB off the ISO (the initrd ships
+# twice: /live/ and /boot inside the squashfs). live-boot's kms hook adds
+# i915, radeon and nouveau to the initrd, and nouveau brings all of its
+# firmware with it, about 96 MB. But nvidia-kernel-support (vpinos-kernel
+# -> vpinos-nvidia-modules, installed in 0100) ships `blacklist nouveau`
+# in /etc/modprobe.d/nvidia.conf, which the initrd carries too, so nouveau
+# never loads from the initrd. Default GPU mode loads it later, from the
+# running system (vpinos-gpu-driver.sh), with the firmware in the
+# squashfs, which this leaves alone.
+#
+# Only where nouveau is blacklisted: arm64 has no NVIDIA driver, so there
+# nouveau can load from the initrd and stays in it. That is why this runs
+# after 0100 and not before 0090.
+#
+# Edited in place, like 0090's firmware trim: a hook of the same name in
+# /etc/initramfs-tools/hooks runs alongside this one rather than replacing
+# it. Installed systems get the original back on a live-boot-initramfs-tools
+# upgrade; harmless, only the ISO has a size limit.
+if ! grep -qs '^blacklist nouveau' /etc/modprobe.d/*.conf /usr/lib/modprobe.d/*.conf; then
+    echo "I: nouveau is not blacklisted, so it stays in the initrd"
+    exit 0
+fi
+
+kms=/usr/share/initramfs-tools/hooks/kms
+if ! grep -q '^for module in i915 radeon nouveau ; do$' "$kms"; then
+    echo "E: $kms no longer has the line this hook edits -- check what it adds now" >&2
+    exit 1
+fi
+sed -i 's/^for module in i915 radeon nouveau ; do$/for module in i915 radeon ; do/' "$kms"
+
+update-initramfs -u -k all
+for initrd in /boot/initrd.img-*; do
+    if lsinitramfs "$initrd" | grep -q '/nouveau\.ko'; then
+        echo "E: nouveau is still in $initrd" >&2
+        exit 1
+    fi
+done
+echo "I: nouveau left out of the initrd"

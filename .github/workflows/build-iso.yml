@@ -24,6 +24,12 @@ jobs:
             runner: ubuntu-latest
             lb_args: --binary-images iso-hybrid
             iso: live-image-amd64.hybrid.iso
+            # xz's x86 BCJ filter, about 25 MiB off the squashfs: x86 code
+            # compresses better once its relative call and jump addresses
+            # are made absolute. The kernel's squashfs decoder handles it.
+            # arm64 has none: trixie's squashfs-tools 4.6.1 has no arm64
+            # filter.
+            mksquashfs_options: -Xbcj x86
           - arch: arm64
             runner: ubuntu-24.04-arm
             # syslinux, which iso-hybrid relies on, is x86 only.
@@ -89,10 +95,12 @@ jobs:
       # lb build needs real root inside the container (mount/chroot/
       # debootstrap), so --privileged. tee masks the real exit code
       # (tee always exits 0), so pipefail + an explicit status check.
+      # live-build appends MKSQUASHFS_OPTIONS to its mksquashfs line.
       - name: lb build
         run: |
           set -o pipefail
-          docker run --rm --privileged --ulimit nofile=65536:65536 -v "$PWD:/work" -w /work vpinos-builder lb build \
+          docker run --rm --privileged --ulimit nofile=65536:65536 -v "$PWD:/work" -w /work \
+            -e MKSQUASHFS_OPTIONS="${{ matrix.mksquashfs_options }}" vpinos-builder lb build \
             2>&1 | tee lb-build.log
 
       - name: Move build output to dist/
