@@ -121,7 +121,7 @@ same entry brings back:
 Pick that entry on every boot: the boot menu waits, and the normal
 **Live system** entry starts without the saved settings (and doesn't touch
 them). The main menu says whether settings are being saved, and why not if
-they aren't. **Tools &rarr; Reset Saved Settings** clears them and reboots.
+they aren't. **Tools &rarr; System &rarr; Reset Saved Settings** clears them and reboots.
 
 Good to know:
 
@@ -147,31 +147,38 @@ between the live session and an installed system:
 ```
 live session                      installed system
 --------------------------------  --------------------------------
-1) Setup                          1) Setup
-2) Testing                        2) Frontends
-3) VR                             3) VR
-4) Install VPinOS                 4) Update VPinOS
-5) Tools                          5) Testing
-q) Quit to shell                  6) Tools
-s) Shutdown                       q) Quit to shell
-r) Reboot                         s) Shutdown
-                                  r) Reboot
+1) Setup/Configuration            1) Setup/Configuration
+2) Frontends                      2) Frontends
+3) Tools                          3) Tools
+4) Testing                        4) Testing
+5) Install VPinOS                 5) Update VPinOS
+q) Quit to shell                  q) Quit to shell
+s) Shutdown                       s) Shutdown
+r) Reboot                         r) Reboot
 ```
 
 "Update VPinOS" (installed systems only) runs the same full update as
 `sudo apt update && sudo apt upgrade`, right in the console, then restarts
 the menu. See [Updates](#updates).
 
-"Setup" groups everything that configures the system rather than runs it:
+"Setup/Configuration" groups everything that configures the system rather than runs it,
+in four submenus:
 
 ```
-1) Console Rotation: normal
-2) GPU Driver: default
-3) VPinOS Configuration
-4) Network Settings
-5) VPXConfig (Advanced VPinball Configuration)
-6) VPinFE Map Controls
-7) Boot on startup: menu       (installed, or live with saved settings)
+1) VPinOS
+     1) Console Rotation: normal
+     2) GPU Driver: default
+     3) VPinOS Configuration
+     4) Network Settings
+     5) Boot on startup: menu   (installed, or live with saved settings)
+2) VPX
+     1) VPXConfig (Advanced VPinball Configuration)
+     2) VPX Addon Plugins
+     3) VR                      (see VR below)
+3) VPinFE
+     1) VPinFE Map Controls
+4) Beta Channel
+     1) VPinFE 3.0 Beta: off
 ```
 
 "VPinOS Configuration" (`vpinos-config` — was "Monitor Detection" until it
@@ -207,11 +214,11 @@ never a dead end.
 configure it:
 
 ```
-1) Launch VPinball Example Table
-2) SSF Speaker Test
-3) DOF Test
-4) VPinFE                             (live session only)
-5) SSH Password Authentication: off   (live session only)
+1) VPX Tables
+     1) Example Table
+     2) SSF Speaker Test
+     3) DOF Test
+2) SSH Password Authentication: off   (live session only)
 ```
 
 "SSF Speaker Test" plays the
@@ -235,7 +242,7 @@ your DOF Config Tool export, and VPinball's DOF plugin has to be enabled
 the first time you pick it the menu offers to install it (about 8 MB, needs
 internet), and on a live USB it's gone after a reboot.
 
-"Frontends" (installed systems) holds the table browsers:
+"Frontends" holds the table browsers:
 
 ```
 1) VPinFE
@@ -248,9 +255,6 @@ set by `TableFolders` under `[Frontend]` in `VPinballX.ini`; if that's missing
 or empty, the menu sets it to `/home/vpinos/tables` before starting it, and
 leaves any value you set yourself alone.
 
-On the live session VPinFE is in Testing instead (there's nowhere else to
-reach it from).
-
 "SSH Password Authentication" (live session only) turns password logins
 over SSH on or off, for reaching a live session from another machine while
 testing.
@@ -258,11 +262,14 @@ testing.
 "Tools" holds the utilities that aren't part of setting up or playing:
 
 ```
-1) System Info (Debug)
-2) VPX Editor
-3) vpxtool
-4) Pinscape-Cross
-5) Reset Saved Settings   (live USB that saves its settings only)
+1) System
+     1) System Info (Debug)
+     2) Reset Saved Settings   (live USB that saves its settings only)
+2) VPX
+     1) VPX Editor
+     2) vpxtool
+3) DOF
+     1) Pinscape-Cross
 ```
 
 "System Info (Debug)" shows the VPinOS version, the video driver and the
@@ -400,8 +407,8 @@ Prebuilt ISOs are published on the
 
 Besides the open-source NVK driver above (the default, no install needed),
 every amd64 VPinOS install also carries two NVIDIA drivers. You switch to
-one at runtime from the console menu (`vpinos-menu` &rarr; "Setup" &rarr;
-"GPU Driver"). Neither is used unless you pick it.
+one at runtime from the console menu (`vpinos-menu` &rarr; "Setup/Configuration" &rarr;
+"VPinOS" &rarr; "GPU Driver"). Neither is used unless you pick it.
 
 | Your card | Pick |
 |---|---|
@@ -468,21 +475,22 @@ and sends it to the headset over **USB** or **Wi-Fi**. It has been
 confirmed working on real hardware by testers; if you hit a problem, please
 [report it](../../issues).
 
-Nothing VR-related is in the ISO. Everything is installed on demand from
-the menu, so installations without a headset don't carry it.
+The VR menu is under **Setup/Configuration &rarr; VPX &rarr; VR**. Nothing
+VR-related is in the ISO. Everything is installed on demand from that menu,
+so installations without a headset don't carry it.
 
 ### Setting it up
 
 1. **Headset:** turn on **Developer Mode** for the headset (Meta Horizon
    phone app), and install the **WiVRn app** on it. The app's version must
-   **match the WiVRn version on the VPinOS machine**, which VR &rarr; Setup shows
+   **match the WiVRn version on the VPinOS machine**, which Setup/Configuration &rarr; VPX &rarr; VR &rarr; Setup shows
    once installed.
-2. **VPinOS machine:** `vpinos-menu` &rarr; **VR** &rarr; **Setup** &rarr;
+2. **VPinOS machine:** `vpinos-menu` &rarr; **Setup/Configuration** &rarr; **VPX** &rarr; **VR** &rarr; **Setup** &rarr;
    **Install VR components**. This needs a network connection. It installs
    WiVRn and xrizer (from the VPinOS apt repository), adb, and the video
    encoder libraries that match your GPU.
 3. **NVIDIA cards:** for hardware encoding (NVENC), also set **GPU Driver**
-   to **NVIDIA proprietary**. It's in VR &rarr; Setup too. Without it,
+   to **NVIDIA proprietary**. It's in the VR menu's Setup too. Without it,
    WiVRn falls back to slower software encoding. With **NVIDIA legacy**
    (GTX 750 to 10-series) it always uses software encoding. AMD and Intel use VAAPI
    hardware encoding with the default driver.
