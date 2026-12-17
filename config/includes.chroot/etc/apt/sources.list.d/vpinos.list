@@ -1,4 +1,4 @@
-# VPinOS packages (vpinball, vpinfe, vpxconfig) -- signed flat apt
+# VPinOS packages (vpinos-core, vpinball, vpinfe, ...) -- signed flat apt
 # repository published by github.com/vpinos/deb-repo (moved from
 # github.com/superhac/vpinos-repo -- same "apt" release tag, same
 # signing key, confirmed byte-for-byte identical against the new repo's

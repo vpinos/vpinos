@@ -80,7 +80,8 @@ pins_before=$(cat $pins | sha256sum)
 # A package already installed from a local test .deb is left out, or
 # apt would "upgrade" it straight to the published version.
 pkgs=
-for p in vpinos-core vpinball vpinfe vpxconfig; do
+# vpxconfig left the image in 1.1.19 (vpinos-core 1.1.61 dropped it).
+for p in vpinos-core vpinball vpinfe; do
     case " $local_installed " in
         *" $p "*) ;;
         *) pkgs="$pkgs $p" ;;

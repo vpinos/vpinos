@@ -32,7 +32,7 @@ rm -rf "$workdir"
 # launch chain still ran as root -- running as root without it is a
 # well-known Chrome failure on its own). Chrome now runs as the
 # non-root `vpinos` account for every current caller of this wrapper
-# (vpinfe, the menu's debug option, VPXConfig -- see step 5's
+# (vpinfe, the menu's debug option, vpinos-config -- see step 5's
 # account-model section; only the installer runs as root, and it uses
 # calamares directly, never this wrapper), so the original reason is
 # gone. Confirmed safe to drop, not just assumed: the Chrome .deb's own
