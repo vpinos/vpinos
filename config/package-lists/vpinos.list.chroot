@@ -145,6 +145,9 @@ pulseaudio-utils
 
 # remote/debug access
 openssh-server
+# avahi-daemon: the cabinet answers as vpinos.local on the local network
+# (mDNS), so SSH and the web tools work without looking up its IP.
+avahi-daemon
 # foot: a real Wayland client terminal for manual debugging (see
 # `launch.sh shell /usr/bin/foot` in notes/vpinos.md step 5) -- weston's
 # bundled weston-terminal filled this role before the Hyprland migration
