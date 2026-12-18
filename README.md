@@ -171,27 +171,29 @@ in three submenus:
      2) GPU Driver: default
      3) VPinOS Configuration
      4) Network Settings
-     5) Boot on startup: menu   (installed, or live with saved settings)
+     5) Remote Control: off
+     6) Boot on startup: menu   (installed, or live with saved settings)
+     7) Shutdown on exit: off   (installed, or live with saved settings)
 2) VPX
-     1) VPXConfig (Advanced VPinball Configuration)
-     2) VPX Addon Plugins
-     3) VR                      (see VR below)
-     4) Capture Media
+     1) VPX Addon Plugins
+     2) VR                      (see VR below)
+     3) Capture Media
           1) Capture missing media
           2) Recapture everything
-     5) VPXMedia
+     4) VPXMedia
           1) Send table list
           2) Download media
           3) Undo last download
           4) Cabinet profile
 3) VPinFE
      1) VPinFE Map Controls
+     2) VPinFE Manager
 ```
 
 "VPinOS Configuration" (`vpinos-config` — was "Monitor Detection" until it
 grew past just monitors) starts a local web server and opens it in a
-windowed Chrome, same pattern as "VPXConfig" below (`127.0.0.1:1112`, this
-machine only, stopped as soon as you close the browser): identify which
+windowed Chrome (`127.0.0.1:1112`, this machine only, stopped as soon as
+you close the browser): identify which
 output name (`DP-2`, `HDMI-A-1`, ...) is which physical screen, assign each
 one a role (Table/Backglass/DMD) and refresh rate, set VPinball
 Mode/Rendering Options, and save straight into
@@ -201,10 +203,25 @@ Mode/Rendering Options, and save straight into
 activate Ethernet/Wi-Fi connections, and set the system hostname. Not
 Wi-Fi-specific despite the common association.
 
-"VPXConfig" starts a configuration tool with a web interface: the menu
-starts its local server (`127.0.0.1:1111`, this machine only), opens it in a
-windowed Chrome, and stops the server as soon as you close the browser (or
-click its own Quit button).
+"Remote Control" turns VPinOS Remote on or off: a web page on port 7777
+that works as a remote for the cabinet from a phone. Turn it on and the menu
+shows the address to open, e.g. `http://192.168.1.50:7777`, and **Show QR
+code** shows it as a QR code to scan. The page shows the menu as it is on
+the cabinet's screen; tap an item, or use the arrow/OK/Back pad. When
+something else has the screen (a table, VPinFE, an update waiting for
+Enter, Network Settings, a "y/N" question), the pad and a row of keys press
+real keys on the cabinet, and a text box types text, such as a Wi-Fi
+password (US keyboard layout). **Launch** presses Visual Pinball's Launch
+Ball key. Shutdown and Reboot are under the power button (press and hold).
+Once on, the remote starts at every boot until you turn it off. There's no
+password: anyone on the same network can use it, so leave it off on a
+network you don't trust.
+
+"Shutdown on exit" shuts the cabinet down the first time the Boot on
+startup program is exited after power-on.
+
+"VPinFE Manager" shows where to open VPinFE's web Manager from a phone or
+computer, with a QR code. The Manager is there while VPinFE runs.
 
 "Capture Media" records each table's attract mode as frontend media: for
 the Playfield and every other screen set up in `VPinballX.ini`, a video
@@ -279,7 +296,7 @@ DirectOutput Framework (DOF) toys one at a time: the flipper buttons step
 through DOF events E901 to E990, only the selected one is on, and the
 backglass shows its number. The events come from the **pinupmenu** entry of
 your DOF Config Tool export, and VPinball's DOF plugin has to be enabled
-(VPXConfig, under Plugins). Like SSF Speaker Test it isn't in the image, so
+(`Enable = 1` under `[Plugin.DOF]` in `VPinballX.ini`). Like SSF Speaker Test it isn't in the image, so
 the first time you pick it the menu offers to install it (about 8 MB, needs
 internet), and on a live USB it's gone after a reboot.
 
@@ -652,7 +669,7 @@ bundled copies go stale.
 Since 1.1, VPinOS itself is a package. The menu, launcher, configuration
 tool, helper scripts, sudoers rules and systemd units are `vpinos-core`,
 built in [`vpinos/vpinos-packages`](https://github.com/vpinos/vpinos-packages).
-`vpinball`, `vpinfe` and `vpxconfig` are packages too, built in
+`vpinball`, `vpinfe` and the VPX addon plugins are packages too, built in
 [`vpinos/deb-package-builder`](https://github.com/vpinos/deb-package-builder).
 All of them are published from one signed apt repository,
 [`vpinos/deb-repo`](https://github.com/vpinos/deb-repo), whose source and
@@ -663,7 +680,7 @@ public key are part of the image. So on an **installed** system, either pick
 sudo apt update && sudo apt upgrade
 ```
 
-That picks up new VPinOS, vpinball, vpinfe and vpxconfig releases plus
+That picks up new VPinOS, vpinball, vpinfe and plugin releases plus
 Debian security updates, with no reinstall. Use `apt upgrade`, not
 `apt-get upgrade`: `apt-get upgrade` won't install new packages, so it holds
 back an update that adds a dependency. A newly built ISO always contains
