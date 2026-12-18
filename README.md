@@ -17,7 +17,6 @@
 <p align="center">
   <a href="../../actions/workflows/build-iso.yml"><img src="../../actions/workflows/build-iso.yml/badge.svg" alt="Build VPinOS ISO"></a>
   <a href="../../releases"><img src="https://img.shields.io/badge/download-latest%20release-4aa8ff" alt="Latest release"></a>
-  <img src="https://img.shields.io/badge/status-beta-orange" alt="Status: beta">
 </p>
 
 <p align="center">
@@ -25,28 +24,6 @@
   &nbsp;&bull;&nbsp;
   <a href="https://discord.com/channels/652274650524418078/1555201704574582844"><strong>Join the Discord channel</strong></a>
 </p>
-
-> [!IMPORTANT]
-> **From v1.1 on, VPinOS updates itself, so you won't need a new ISO.** The
-> menu, launcher and configuration tools, the kernel and the NVIDIA driver
-> all ship as packages. Pick **Update VPinOS** from the menu (or run
-> `sudo apt update && sudo apt upgrade`) to get every new release on an
-> installed VPinOS system. Your settings (monitor layout, boot mode, GPU
-> driver choice, VPinFE settings) are never changed by an update.
->
-> **Coming from 1.0.x?** Moving to v1.1 needs **one fresh install**; there is
-> no in-place upgrade from 1.0.x. Back up your tables, `~/.config/vpinfe/` and
-> `~/.local/share/VPinballX/` (VPinball's settings) first. After that, every
-> update comes through the menu. See [Updates](#updates).
-
-> [!WARNING]
-> **VPinOS is in beta.** It works end to end (boot, launch, install), but it
-> is under active development: expect rough edges, breaking changes between
-> releases, and features that are still placeholders (the console menu, for
-> one). Don't rely on it for anything you can't reinstall, keep backups of
-> your tables and settings, and please
-> [report problems](../../issues) or drop by the
-> [Discord channel](https://discord.com/channels/652274650524418078/1555201704574582844).
 
 > [!NOTE]
 > **3 sample tables are bundled directly in the ISO** (Fair Fight, Mars
@@ -806,8 +783,8 @@ are not committed.
 
 ## Status
 
-**Beta.** Early and actively developed. The build, live boot, launch path
-(Hyprland &rarr; vpinball / vpinfe) and installer are working end to end.
-Booting straight into the frontend on an installed system is now
-opt-in ("Boot on startup"). Still ahead: persistence for the live medium, and
-narrowing GPU/firmware support once the target hardware is settled.
+Released and actively developed. The build, live boot, launch path
+(Hyprland &rarr; vpinball / vpinfe) and installer work end to end, and
+installed systems get every new release through **Update VPinOS** (see
+[Updates](#updates)). Please [report problems](../../issues) or drop by the
+[Discord channel](https://discord.com/channels/652274650524418078/1555201704574582844).
