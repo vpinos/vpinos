@@ -110,7 +110,7 @@ Good to know:
   Write the stick again in DD mode. Ventoy, a DVD or a virtual machine's CD
   can't save settings either. The menu says which case applies.
 - Only settings are kept, not installed software: VR components, VPX Editor, vpxtool,
-  Pinscape-Cross, the SSF Speaker Test and DOF Test tables and updates are still lost at reboot. Install VPinOS for those.
+  Pinscape-Cross, the PinOne Config Tool, the SSF Speaker Test and DOF Test tables and updates are still lost at reboot. Install VPinOS for those.
 - Writing the ISO to the stick again removes the saved settings.
 - Settings saved on the stick aren't copied when you install VPinOS from it.
 
@@ -306,6 +306,7 @@ testing.
      2) vpxtool
 3) DOF
      1) Pinscape-Cross
+     2) PinOne Config Tool
 ```
 
 "System Info (Debug)" shows the VPinOS version, the video driver and the
@@ -336,6 +337,19 @@ in the image, so the first time you pick it the menu offers to install it,
 which needs internet. It's a small download itself, but it brings the
 WebKitGTK libraries it needs along with it, up to about 180 MB in all. On a
 live USB it's gone after a reboot.
+
+"PinOne Config Tool" opens the
+[PinOne Config Tool](https://github.com/philipellisis/arduino-virtual-pinball-board)
+in a window: the configuration tool for a PinOne or PinOneX controller
+board (buttons, plunger, accelerometer, outputs), including its firmware
+updates. Plug the board in over USB; no extra setup is needed for VPinOS to
+reach it. ESP32 boards can't be flashed with it on Linux, because upstream
+only includes the ESP32 flasher for Windows. Like Pinscape-Cross it's
+amd64-only and isn't in the image, so the first time you pick it the menu
+offers to install it (about 135 MB, needs internet). It's upstream's
+AppImage, run as it is; installing it also brings in the small `libfuse2t64`
+library it needs. Updates come with Update VPinOS, not from the tool
+itself. On a live USB it's gone after a reboot. SUPER+Q closes it.
 
 "Reset Saved Settings" appears only on a live USB that
 [saves its settings](#saving-settings-on-the-live-usb). After you confirm,
