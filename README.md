@@ -253,7 +253,11 @@ configure it:
      1) Example Table
      2) SSF Speaker Test
      3) DOF Test
-2) SSH Password Authentication: off   (live session only)
+2) Sound
+     1) Speaker Test
+     2) Rattle Test
+3) Monitor Test
+4) SSH Password Authentication: off   (live session only)
 ```
 
 "SSF Speaker Test" plays the
@@ -276,6 +280,31 @@ your DOF Config Tool export, and VPinball's DOF plugin has to be enabled
 (`Enable = 1` under `[Plugin.DOF]` in `VPinballX.ini`). Like SSF Speaker Test it isn't in the image, so
 the first time you pick it the menu offers to install it (about 8 MB, needs
 internet), and on a live USB it's gone after a reboot.
+
+"Speaker Test" checks a cabinet's speaker wiring without Visual Pinball.
+With more than one sound output it asks which one first. It plays noise
+bursts or a steady tone on one speaker at a time, and shows where that
+speaker is and the pitch next to the typical ranges of bass shakers,
+subwoofers, exciters and speakers. Left/Right picks the speaker, `n` plays
+noise bursts (easiest to place), `b`, `m` and `h` play a low, mid or high
+tone, Up/Down slide the tone, `+` and `-` change the volume, Space pauses
+and `q` stops. It plays the channels the output is set up with now: for all
+eight, pick a 7.1 profile in VPinOS Configuration (Sound Output).
+
+"Rattle Test" plays a slow 20–200 Hz sweep to find what buzzes in a
+cabinet: hold the tone where something rattles, then press on things until
+it stops. It asks for the output and then for one channel or all of them.
+Space holds the tone, Left/Right move it 1 Hz, Enter goes on with the
+sweep, `+` and `-` change the volume, `q` stops.
+
+Both sound tests start quiet (-24 dB), never get louder than -6 dB, and go
+silent 60 seconds after the last key.
+
+"Monitor Test" shows a test pattern on every screen at once: colour bars,
+gray steps, a circle, and a red line along the very edge, so a side the
+monitor cuts off shows. Each screen names its role from VPinOS
+Configuration (Table, Backglass, DMD), its connector, the monitor, and its
+resolution, refresh rate and rotation. Any key or a click closes it.
 
 "Frontends" holds the table browsers:
 
@@ -304,9 +333,12 @@ testing.
 2) VPX
      1) VPX Editor
      2) vpxtool
+     3) PuP Layer Editor
 3) DOF
      1) Pinscape-Cross
      2) PinOne Config Tool
+4) Volume
+5) ...                 (your own entries with SECTION="tools")
 ```
 
 "System Info (Debug)" shows the VPinOS version, the video driver and the
@@ -329,6 +361,13 @@ VPX Editor it isn't in the image, so the first time you pick it the menu
 offers to install it (about 6 MB, needs internet), and on a live USB it's
 gone after a reboot. It works on amd64 and arm64.
 
+"PuP Layer Editor" edits a PuP pack's `screens.pup`. It shows each
+screen's layers over the screen's own image or video. A layer can be
+dragged, resized, set by percentage or nudged with the arrow keys, and its
+Active mode can be changed. Saving keeps a timestamped backup of the
+original file. It isn't in the image, so the first time you pick it the
+menu offers to install it, which needs internet.
+
 "Pinscape-Cross" opens [Pinscape-Cross](https://github.com/superhac/pinscape-cross)
 in a window: the configuration tool for a Pinscape Pico controller board,
 including its firmware updates. Plug the board in over USB; no extra setup
@@ -350,6 +389,14 @@ offers to install it (about 135 MB, needs internet). It's upstream's
 AppImage, run as it is; installing it also brings in the small `libfuse2t64`
 library it needs. Updates come with Update VPinOS, not from the tool
 itself. On a live USB it's gone after a reboot. SUPER+Q closes it.
+
+"Volume" sets the volume of the current sound output without a keyboard's
+volume keys, in `alsamixer`: Left/Right picks a bar, Up/Down changes it,
+`m` mutes, Esc goes back to the menu. The volume keys (on a multimedia
+keyboard) change the same volume and show the new level on screen for 2
+seconds. They set every channel to one level, though, so a balance set per
+channel here is lost at the next key press: for a lasting balance between
+speakers, use the volume knobs on the amplifiers.
 
 "Reset Saved Settings" appears only on a live USB that
 [saves its settings](#saving-settings-on-the-live-usb). After you confirm,
@@ -397,7 +444,7 @@ BOOT="yes"
 | `NAME` | The menu label. Required |
 | `HELP` | The help line shown under the menu |
 | `COMMAND` | The full path to the program or script, starting with `/`. It must be executable (`chmod +x`). It runs with no arguments, as the `vpinos` user. Required |
-| `SECTION` | Where it appears: `custom` (the default: a **6) Custom** item on the main menu), `frontends` (after VPX Mini-Frontend) or `tools` (after DOF) |
+| `SECTION` | Where it appears: `custom` (the default: a **6) Custom** item on the main menu), `frontends` (after VPX Mini-Frontend) or `tools` (after Volume) |
 | `LAUNCH` | How it runs: `none` (the default) runs it in the console, for commands and scripts. `vpinball` runs it fullscreen like Visual Pinball (for a VPX build, or a script that runs one). `kiosk` runs any other graphical program fullscreen. `windowed` and `x11` give it a window (`x11` for programs that only work under X11) |
 | `BOOT` | `yes` also offers it in Setup/Configuration > VPinOS > Boot on startup |
 
