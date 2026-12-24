@@ -149,8 +149,9 @@ in three submenus:
      3) VPinOS Configuration
      4) Network Settings
      5) Remote Control: off
-     6) Boot on startup: menu   (installed, or live with saved settings)
-     7) Shutdown on exit: off   (installed, or live with saved settings)
+     6) Sound Cards
+     7) Boot on startup: menu   (installed, or live with saved settings)
+     8) Shutdown on exit: off   (installed, or live with saved settings)
 2) VPX
      1) VPX Addon Plugins
      2) VR                      (see VR below)
@@ -193,6 +194,34 @@ Ball key. Shutdown and Reboot are under the power button (press and hold).
 Once on, the remote starts at every boot until you turn it off. There's no
 password: anyone on the same network can use it, so leave it off on a
 network you don't trust.
+
+"Sound Cards" lists every sound card with its speaker setup, and which one
+is the default, the card everything plays through unless it's set to
+another one:
+
+```
+1) HDMI Audio: off
+2) Microphone - no output: on
+3) USB Sound - Analog Surround 7.1: on [default]
+```
+
+Select a card to:
+
+- **Make default.** A card that is off is switched on first, and a card
+  without a speaker setup asks for one.
+- **Speaker setup:** stereo, surround 5.1 or 7.1, and whatever else the card
+  offers. Setups marked "(not connected)" are ones the card doesn't detect
+  anything plugged into.
+- **Switch off** a card nothing plays through, such as a graphics card's HDMI
+  audio. A card that is off is gone for VPinball, VPinFE and everything
+  else. **Switch on** brings it back.
+
+All of it holds after a reboot. The default card can't be switched off
+(make another card the default first), and the last card that's on stays on.
+If the default card is unplugged, the card used in its place shows
+"on [default for now]". VPinOS Configuration's Sound Output sets the same
+default card and speaker setup. A sound device picked in Visual Pinball's
+own settings is used instead of the default.
 
 "Shutdown on exit" shuts the cabinet down the first time the Boot on
 startup program is exited after power-on.
