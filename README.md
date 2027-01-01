@@ -358,7 +358,9 @@ testing.
 ```
 1) System
      1) System Info (Debug)
-     2) Reset Saved Settings   (live USB that saves its settings only)
+     2) Monitor Adjustments (DDC/CI)
+     3) Volume
+     4) Reset Saved Settings   (live USB that saves its settings only)
 2) VPX
      1) VPX Editor
      2) vpxtool
@@ -366,7 +368,7 @@ testing.
 3) DOF
      1) Pinscape-Cross
      2) PinOne Config Tool
-4) Volume
+4) VPMU App
 5) ...                 (your own entries with SECTION="tools")
 ```
 
